@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a1230" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<title>Noah &amp; Dad: Sunny Turbo Galaxy</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="btnsize-medium">
+<canvas id="c3d"></canvas>
+
+<!-- loading -->
+<div id="loading" class="layer"><div class="bg-stars" id="loadStars"></div>
+  <div class="center"><div class="title"><span class="t1">Sunny Turbo</span><span class="t2">GALAXY</span></div>
+  <div class="tag">Loading the 3D galaxy…</div></div></div>
+
+<!-- gameplay HUD -->
+<div id="hudbar" class="topbar hidden">
+  <button class="iconbtn" id="btnPause">⏸</button>
+  <div class="pill">🪙 <span id="hudCoins">0</span></div>
+  <div class="pill">⭐ <span id="hudStars">0</span></div>
+  <div class="hearts" id="hudHearts"></div>
+  <div class="spacer"></div>
+  <div class="mission-panel"><span style="font-size:20px">🎯</span><div><div class="mt" id="hudWorld">Mission</div><div class="mn" id="hudMission">Go!</div></div></div>
+</div>
+<div id="dadPanel" class="hidden"><div class="port">🦸</div><div class="lbl">DAD</div><div id="dadMeter"></div></div>
+<div id="botbar" class="hidden"><div class="pic" id="botIcon">🔥</div><div><div style="font-size:10px;font-weight:800" id="botLabel">BOOST</div><div class="seg" id="botSeg"></div></div></div>
+<div id="speedlines"></div>
+<div id="controls" class="hidden">
+  <div class="pad left">
+    <button class="ctl arrow" data-k="left"><span class="ic">◀</span></button>
+    <button class="ctl arrow" data-k="right"><span class="ic">▶</span></button>
+  </div>
+  <div class="pad right">
+    <button class="ctl dad disabled" data-k="dad" id="ctlDad"><span class="ic">🦸</span><small>DAD</small></button>
+    <button class="ctl jump" data-k="jump" id="ctlJump"><span class="ic">⤒</span><small>JUMP</small></button>
+    <button class="ctl boost" data-k="boost" id="ctlBoost"><span class="ic">🚀</span><small>BOOST</small></button>
+  </div>
+</div>
+
+<div id="screen" class="layer hidden"></div>
+<div id="toast"></div>
+<div id="modal" class="layer hidden"></div>
+<div id="err"><div><div class="h">Couldn't load the 3D engine</div><p class="note" style="text-align:center;max-width:420px">This game streams the Three.js 3D engine once from the internet. Please connect and reload. For an offline Android build, the engine file is bundled with Capacitor (see README).</p></div></div>
+
+<!-- ===== Game code: separate files, loaded in order (classic scripts, file:// safe) ===== -->
+<script src="constants.js"></script>
+<script src="save.js"></script>
+<script src="data.js"></script>
+<script src="audio.js"></script>
+<script src="three-setup.js"></script>
+<script src="characters.js"></script>
+<script src="car.js"></script>
+<script src="environment.js"></script>
+<script src="hub.js"></script>
+<script src="garage.js"></script>
+<script src="race.js"></script>
+<script src="space.js"></script>
+<script src="ui.js"></script>
+<script src="input.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
